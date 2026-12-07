@@ -1,0 +1,28 @@
+[project]
+name = "portwatch"
+version = "1.0.0"
+description = "Porte, connessioni e firewall del tuo computer in un'unica pagina"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES"]
+authors = [
+    { name = "Matteo Leopizzi"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "psutil>=7.2.2",
+]
+
+[project.scripts]
+portwatch = "portwatch:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.3",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

@@ -1,0 +1,52 @@
+# Pubblica una release quando arriva un tag, per esempio v0.2.0. I nomi dei file allegati sono
+# quelli cercati da src/portwatch/updates.py: non cambiarli.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            build: uv run pyinstaller packaging/portwatch.spec --noconfirm
+            file: dist/portwatch.exe
+          - os: ubuntu-22.04 # non recente: l'eseguibile deve funzionare con glibc più vecchie
+            build: sh packaging/linux/build.sh
+            file: dist/portwatch-linux-x86_64.tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Il tag corrisponde alla versione
+        shell: bash
+        run: test "$GITHUB_REF_NAME" = "v$(uv version --short)"
+      - run: uv run ruff check src tests
+      - run: uv run pytest
+      - run: ${{ matrix.build }}
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ matrix.os }}
+          path: ${{ matrix.file }}
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1 # per le licenze; prima del download, che altrimenti cancella
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" dist/* LICENSE THIRD_PARTY_LICENSES --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

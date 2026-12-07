@@ -1,0 +1,11 @@
+<!-- Icona di PortWatch, disegno originale. Colori e ombra netta sono quelli di web/style.css. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#1b1b1f" stroke-width="1.4" stroke-linejoin="round">
+    <path fill="#1b1b1f" d="M11.5 55V19.5a17 17 0 0 1 17-17h9a17 17 0 0 1 17 17V55h2.5v3.75h2.5v3.75h-53v-3.75H9V55z"/>
+    <path fill="#bfdcff" d="M10 53.5V18A17 17 0 0 1 27 1h9a17 17 0 0 1 17 17v35.5z"/>
+    <path fill="#bdeed3" d="M13.5 53.5V18A13.5 13.5 0 0 1 27 4.5h9A13.5 13.5 0 0 1 49.5 18v35.5z"/>
+    <path fill="#ffd2ad" d="M13.5 53.5V18A13.5 13.5 0 0 1 27 4.5Q37.5 7 37.5 19v28.5z"/>
+    <circle cx="31" cy="31" r="3.2" fill="#ffe79a"/>
+    <path fill="#dcd2ff" d="M7.5 53.5h48v3.75h-48zM5 57.25h53V61H5z"/>
+  </g>
+</svg>

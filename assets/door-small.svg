@@ -1,0 +1,10 @@
+<!-- Variante di door.svg per 16 px: allineata ai pixel, con meno dettagli. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <path fill="#1b1b1f" d="M4 0h7v1h2v2h1v11h1v2H0v-2h1V3h1V1h2z"/>
+  <path fill="#bfdcff" d="M4 1h7v1h1v1h1v9H2V3h1V2h1z"/>
+  <path fill="#bdeed3" d="M4 2h7v1h1v9H3V3h1z"/>
+  <path fill="#ffd2ad" d="M4 2h3v9H5v1H3V3h1z"/>
+  <path fill="#1b1b1f" d="M7 2h1v9H7zM5 11h2v1H5zM5 7h1v1H5z"/>
+  <path fill="#dcd2ff" d="M2 13h11v1H2z"/>
+  <path fill="#b3a4e8" d="M1 14h13v1H1z"/>
+</svg>

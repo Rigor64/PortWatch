@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PortWatch</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/icon-16.png" sizes="16x16">
+  <link rel="icon" type="image/png" href="/icon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <img src="/door.png" alt="" width="32" height="32">
+    <h1>PortWatch</h1>
+    <span id="host" class="pill" title="Nome del computer" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 4.5h17v11h-17z M8 20h8 M12 15.5V20"/>
+      </svg>
+      <span id="host-name"></span>
+    </span>
+    <span id="user" class="pill" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20.5a7.5 7.5 0 0 1 15 0"/>
+      </svg>
+      <span id="user-name"></span>
+    </span>
+    <span id="updated" class="muted"></span>
+    <button id="settings" class="icon" type="button" aria-label="Impostazioni" title="Impostazioni" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M19.84 10.41 L22.41 10.64 L22.41 13.36 L19.84 13.59 L18.67 16.42 L20.32 18.40 L18.40 20.32 L16.42 18.67 L13.59 19.84 L13.36 22.41 L10.64 22.41 L10.41 19.84 L7.58 18.67 L5.60 20.32 L3.68 18.40 L5.33 16.42 L4.16 13.59 L1.59 13.36 L1.59 10.64 L4.16 10.41 L5.33 7.58 L3.68 5.60 L5.60 3.68 L7.58 5.33 L10.41 4.16 L10.64 1.59 L13.36 1.59 L13.59 4.16 L16.42 5.33 L18.40 3.68 L20.32 5.60 L18.67 7.58 Z M12 8 A4 4 0 1 0 12 16 A4 4 0 1 0 12 8 Z"/>
+      </svg>
+    </button>
+    <button id="power" class="icon" type="button" aria-label="Spegni PortWatch" title="Spegni PortWatch">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M12 3.5v8 M7 6.6a7.5 7.5 0 1 0 10 0"/>
+      </svg>
+    </button>
+  </header>
+  <div id="toolbar">
+    <input id="search" type="search" placeholder="Cerca in tutte le tab…" aria-label="Cerca in tutte le tab">
+    <button id="refresh" type="button">Aggiorna</button>
+  </div>
+  <nav id="tabs" role="tablist"></nav>
+  <div id="alert" class="alert" hidden></div>
+  <main id="view" role="tabpanel"></main>
+  <div id="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
